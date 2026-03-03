@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System - Tunisia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/lucide-static@0.344.0/font/lucide.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="pos-container">
+        <!-- Header -->
+        <header class="pos-header">
+            <div class="header-left">
+                <h1>POS System</h1>
+                <div class="store-info">
+                    <span class="store-name">Tunisia Store</span>
+                    <span class="date">2023-10-25</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span class="user-name">Cashier: Ahmed</span>
+                    <span class="shift">Shift: Morning</span>
+                </div>
+                <button class="logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10,17 15,12 10,7"></polyline>
+                        <line x1="15" x2="3" y1="12" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="pos-main">
+            <!-- Left Panel - Products -->
+            <div class="products-panel">
+                <!-- Categories -->
+                <div class="categories">
+                    <button class="category-btn active">All</button>
+                    <button class="category-btn">Food</button>
+                    <button class="category-btn">Beverages</button>
+                    <button class="category-btn">Household</button>
+                    <button class="category-btn">Electronics</button>
+                </div>
+
+                <!-- Search -->
+                <div class="search-bar">
+                    <input type="text" placeholder="Search products...">
+                    <button class="search-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/100x100?text=Coca+Cola" alt="Coca Cola">
+                        </div>
+                        <div class="product-info">
+                            <h3>Coca Cola 330ml</h3>
+                            <p class="product-price">2.50 DT</p>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/100x100?text=Bread" alt="Bread">
+                        </div>
+                        <div class="product-info">
+                            <h3>French Bread</h3>
+                            <p class="product-price">1.20 DT</p>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/100x100?text=Milk" alt="Milk">
+                        </div>
+                        <div class="product-info">
+                            <h3>Milk 1L</h3>
+                            <p class="product-price">3.80 DT</p>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/100x100?text=Cheese" alt="Cheese">
+                        </div>
+                        <div class="product-info">
+                            <h3>Cheese 200g</h3>
+                            <p class="product-price">5.90 DT</p>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/100x100?text=Apples" alt="Apples">
+                        </div>
+                        <div class="product-info">
+                            <h3>Apples 1kg</h3>
+                            <p class="product-price">4.50 DT</p>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/100x100?text=Rice" alt="Rice">
+                        </div>
+                        <div class="product-info">
+                            <h3>Rice 1kg</h3>
+                            <p class="product-price">2.90 DT</p>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Cart & Checkout -->
+            <div class="cart-panel">
+                <!-- Cart Header -->
+                <div class="cart-header">
+                    <h2>Current Order</h2>
+                    <button class="clear-cart-btn">Clear All</button>
+                </div>
+
+                <!-- Cart Items -->
+                <div class="cart-items">
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h4>Coca Cola 330ml</h4>
+                            <p>2.50 DT each</p>
+                        </div>
+                        <div class="item-controls">
+                            <button class="qty-btn">-</button>
+                            <span class="qty">2</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <div class="item-total">5.00 DT</div>
+                        <button class="remove-btn">×</button>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h4>French Bread</h4>
+                            <p>1.20 DT each</p>
+                        </div>
+                        <div class="item-controls">
+                            <button class="qty-btn">-</button>
+                            <span class="qty">1</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <div class="item-total">1.20 DT</div>
+                        <button class="remove-btn">×</button>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h4>Milk 1L</h4>
+                            <p>3.80 DT each</p>
+                        </div>
+                        <div class="item-controls">
+                            <button class="qty-btn">-</button>
+                            <span class="qty">3</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <div class="item-total">11.40 DT</div>
+                        <button class="remove-btn">×</button>
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>17.60 DT</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (19%)</span>
+                        <span>3.34 DT</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span>20.94 DT</span>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <button class="payment-btn active">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                <line x1="2" y1="10" x2="22" y2="10"></line>
+                            </svg>
+                            Cash
+                        </button>
+                        <button class="payment-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                <line x1="2" y1="10" x2="22" y2="10"></line>
+                            </svg>
+                            Card
+                        </button>
+                        <button class="payment-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                <line x1="2" y1="10" x2="22" y2="10"></line>
+                            </svg>
+                            Mobile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Checkout Button -->
+                <button class="checkout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20,6 9,17 4,12"></polyline>
+                    </svg>
+                    Complete Sale
+                </button>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14,2 14,8 20,8"></polyline>
+                        </svg>
+                        Receipt
+                    </button>
+                    <button class="action-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                        </svg>
+                        Hold
+                    </button>
+                    <button class="action-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                            <path d="M21 3v5h-5"></path>
+                            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                            <path d="M8 16H3v5"></path>
+                        </svg>
+                        Return
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

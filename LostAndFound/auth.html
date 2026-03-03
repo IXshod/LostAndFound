@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up - Missing Belongings Tunisia</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Auth Page Specific Styles */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-page::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            top: -50%;
+            left: -50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+            z-index: 10;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .auth-header i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .auth-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .auth-tab:hover {
+            background: #f8f9fa;
+        }
+
+        .auth-tab.active {
+            color: #e53935;
+            border-bottom: 3px solid #e53935;
+            margin-bottom: -2px;
+        }
+
+        .auth-form-container {
+            padding: 2rem;
+        }
+
+        .auth-form {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #e53935;
+            box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(229, 57, 53, 0.4);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .auth-switch a {
+            color: #e53935;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .auth-switch a:hover {
+            color: #c62828;
+            text-decoration: underline;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e9ecef;
+        }
+
+        .divider span {
+            padding: 0 1rem;
+        }
+
+        /* Message styles */
+        .auth-message {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .auth-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Loading transition */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .auth-container {
+                margin: 1rem;
+            }
+
+            .auth-header {
+                padding: 1.5rem;
+            }
+
+            .auth-form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="auth-page">
+    <a href="language.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        <span data-i18n="back">Back</span>
+    </a>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" data-i18n="loading">Loading...</div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <i class="fas fa-search-location"></i>
+            <h1 data-i18n="welcome">Welcome Back!</h1>
+            <p data-i18n="auth_subtitle">Join us to help find lost items in Tunisia</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login" data-i18n="login">Login</button>
+            <button class="auth-tab" data-tab="signup" data-i18n="signup">Sign Up</button>
+        </div>
+
+        <div class="auth-form-container">
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div id="loginMessage"></div>
+                
+                <div class="form-group">
+                    <label for="loginEmail" data-i18n="email">Email</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword" data-i18n="password">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span data-i18n="login">Login</span>
+                </button>
+                
+                <p class="auth-switch">
+                    <span data-i18n="no_account">Don't have an account?</span>
+                    <a href="#" id="showSignup" data-i18n="signup">Sign up</a>
+                </p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                <div id="signupMessage"></div>
+                
+                <div class="form-group">
+                    <label for="signupUsername" data-i18n="full_name">Full Name</label>
+                    <input type="text" id="signupUsername" required placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail" data-i18n="email">Email</label>
+                    <input type="email" id="signupEmail" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPhone" data-i18n="phone">Phone Number</label>
+                    <input type="tel" id="signupPhone" placeholder="+216 XX XXX XXX">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword" data-i18n="password">Password</label>
+                    <input type="password" id="signupPassword" required placeholder="Create a password">
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-user-plus"></i>
+                    <span data-i18n="create_account">Create Account</span>
+                </button>
+                
+                <p class="auth-switch">
+                    <span data-i18n="have_account">Already have an account?</span>
+                    <a href="#" id="showLogin" data-i18n="login">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Translations
+        const translations = {
+            en: {
+                back: "Back",
+                welcome: "Welcome Back!",
+                auth_subtitle: "Join us to help find lost items in Tunisia",
+                login: "Login",
+                signup: "Sign Up",
+                create_account: "Create Account",
+                email: "Email",
+                password: "Password",
+                full_name: "Full Name",
+                phone: "Phone Number",
+                no_account: "Don't have an account?",
+                have_account: "Already have an account?",
+                login_success: "Login successful! Redirecting...",
+                signup_success: "Account created successfully! Redirecting...",
+                invalid_credentials: "Invalid email or password",
+                email_registered: "This email is already registered",
+                loading: "Loading..."
+            },
+            fr: {
+                back: "Retour",
+                welcome: "Bon retour!",
+                auth_subtitle: "Rejoignez-nous pour aider à retrouver les objets perdus en Tunisie",
+                login: "Connexion",
+                signup: "Inscription",
+                create_account: "Créer un compte",
+                email: "Email",
+                password: "Mot de passe",
+                full_name: "Nom complet",
+                phone: "Numéro de téléphone",
+                no_account: "Pas de compte?",
+                have_account: "Déjà un compte?",
+                login_success: "Connexion réussie! Redirection...",
+                signup_success: "Compte créé avec succès! Redirection...",
+                invalid_credentials: "Email ou mot de passe invalide",
+                email_registered: "Cet email est déjà enregistré",
+                loading: "Chargement..."
+            },
+            ar: {
+                back: "رجوع",
+                welcome: "مرحباً بعودتك!",
+                auth_subtitle: "انضم إلينا لمساعدة في العثور على المفقودات في تونس",
+                login: "تسجيل الدخول",
+                signup: "إنشاء حساب",
+                create_account: "إنشاء حساب",
+                email: "البريد الإلكتروني",
+                password: "كلمة المرور",
+                full_name: "الاسم الكامل",
+                phone: "رقم الهاتف",
+                no_account: "ليس لديك حساب؟",
+                have_account: "لديك حساب بالفعل؟",
+                login_success: "تم تسجيل الدخول بنجاح! جاري التوجيه...",
+                signup_success: "تم إنشاء الحساب بنجاح! جاري التوجيه...",
+                invalid_credentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+                email_registered: "هذا البريد الإلكتروني مسجل بالفعل",
+                loading: "جاري التحميل..."
+            }
+        };
+
+        // Get current language
+        const currentLang = localStorage.getItem('language') || 'en';
+
+        // Check if already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'index.html';
+        }
+
+        // Update translations
+        function updateTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = translations[currentLang][key];
+                    } else {
+                        el.textContent = translations[currentLang][key];
+                    }
+                }
+            });
+        }
+
+        // Tab switching
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabName = this.getAttribute('data-tab');
+                
+                // Update tab active state
+                document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update form visibility
+                document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+                document.getElementById(tabName + 'Form').classList.add('active');
+            });
+        });
+
+        // Show signup from login
+        document.getElementById('showSignup').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('[data-tab="signup"]').click();
+        });
+
+        // Show login from signup
+        document.getElementById('showLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('[data-tab="login"]').click();
+        });
+
+        // Show message function
+        function showMessage(formId, message, type) {
+            const messageEl = document.getElementById(formId + 'Message');
+            messageEl.innerHTML = `
+                <div class="auth-message ${type}">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    ${message}
+                </div>
+            `;
+        }
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Get stored users
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Check credentials
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Login successful
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                showMessage('login', translations[currentLang].login_success, 'success');
+                
+                // Show loading and redirect
+                document.getElementById('loadingOverlay').classList.add('active');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } else {
+                showMessage('login', translations[currentLang].invalid_credentials, 'error');
+            }
+        });
+
+        // Signup form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('signupUsername').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            
+            // Get stored users
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Check if email already exists
+            if (users.find(u => u.email === email)) {
+                showMessage('signup', translations[currentLang].email_registered, 'error');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                username,
+                email,
+                phone,
+                password
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Auto login
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            
+            showMessage('signup', translations[currentLang].signup_success, 'success');
+            
+            // Show loading and redirect
+            document.getElementById('loadingOverlay').classList.add('active');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+
+        // Initialize
+        updateTranslations();
+    </script>
+</body>
+</html>

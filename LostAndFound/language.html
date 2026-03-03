@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missing Belongings Tunisia - Select Language</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Language Page Specific Styles */
+        .language-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>') center/contain repeat;
+            opacity: 0.5;
+        }
+
+        .language-container {
+            text-align: center;
+            z-index: 10;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .language-logo {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .language-container h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .language-container p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .language-options {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            background: white;
+            color: #e53935;
+            border: none;
+            padding: 1.5rem 3rem;
+            font-size: 1.3rem;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-width: 200px;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .lang-btn i {
+            font-size: 1.8rem;
+        }
+
+        .lang-btn span {
+            font-weight: 600;
+        }
+
+        /* Skip option */
+        .skip-link {
+            position: absolute;
+            bottom: 2rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .skip-link:hover {
+            color: white;
+        }
+
+        /* Loading animation */
+        .loading-transition {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-transition.active {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="language-page">
+    <div class="loading-transition" id="loadingTransition">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <div class="language-container">
+        <div class="language-logo">
+            <i class="fas fa-search-location"></i>
+        </div>
+        <h1>Missing Belongings Tunisia</h1>
+        <p>اختر لغتك / Choose your language</p>
+        
+        <div class="language-options">
+            <button class="lang-btn" data-lang="en">
+                <i class="fas fa-globe-americas"></i>
+                <span>English</span>
+            </button>
+            <button class="lang-btn" data-lang="fr">
+                <i class="fas fa-globe-europe"></i>
+                <span>Français</span>
+            </button>
+            <button class="lang-btn" data-lang="ar">
+                <i class="fas fa-globe"></i>
+                <span>العربية</span>
+            </button>
+        </div>
+    </div>
+
+    <a href="#" class="skip-link" id="skipBtn">
+        <i class="fas fa-arrow-right"></i> Skip / Passer / تخطي
+    </a>
+
+    <script>
+        // Check if language is already selected
+        const savedLanguage = localStorage.getItem('language');
+        if (savedLanguage) {
+            // If already selected, redirect to auth page
+            window.location.href = 'auth.html';
+        }
+
+        // Language selection handler
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                
+                // Show loading transition
+                document.getElementById('loadingTransition').classList.add('active');
+                
+                // Save language preference
+                localStorage.setItem('language', lang);
+                
+                // Delay for smooth transition
+                setTimeout(() => {
+                    window.location.href = 'auth.html';
+                }, 800);
+            });
+        });
+
+        // Skip button handler
+        document.getElementById('skipBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('loadingTransition').classList.add('active');
+            
+            // Default to English if skipped
+            localStorage.setItem('language', 'en');
+            
+            setTimeout(() => {
+                window.location.href = 'auth.html';
+            }, 800);
+        });
+    </script>
+</body>
+</html>

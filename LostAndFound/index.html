@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missing Belongings Tunisia - Find Your Lost Items</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1><i class="fas fa-search"></i> <span data-i18n="site_title">Missing Belongings Tunisia</span></h1>
+                    <p data-i18n="site_description">Help others find their lost belongings in Tunisia</p>
+                </div>
+                <div class="user-section">
+                    <span id="userGreeting" class="user-greeting"></span>
+                    <button id="authBtn" class="auth-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span data-i18n="login">Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <button id="homeBtn" class="nav-btn active"><i class="fas fa-home"></i> <span data-i18n="home">Home</span></button>
+            <button id="postBtn" class="nav-btn"><i class="fas fa-plus"></i> <span data-i18n="post_missing_item">Post Missing Item</span></button>
+            <button id="searchBtn" class="nav-btn"><i class="fas fa-search"></i> <span data-i18n="search">Search</span></button>
+            <button id="myThingsBtn" class="nav-btn"><i class="fas fa-list"></i> <span data-i18n="my_missing_things">My Missing Things</span></button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <div class="welcome-message">
+                <h2 data-i18n="welcome_title">Welcome to Missing Belongings Tunisia</h2>
+                <p data-i18n="welcome_text1">Have you lost something important? Or found an item that belongs to someone else?</p>
+                <p data-i18n="welcome_text2">Post your missing belongings here and help reunite people with their lost items across Tunisia.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <i class="fas fa-list"></i>
+                        <span id="totalPosts">0</span>
+                        <p>Total Posts</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="totalLocations">0</span>
+                        <p>Locations</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-tags"></i>
+                        <span id="totalCategories">0</span>
+                        <p>Categories</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-posts">
+                <h3 data-i18n="recent_missing_items">Recent Missing Items</h3>
+                <div id="recentPostsList" class="posts-grid">
+                    <!-- Posts will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Post Missing Item Section -->
+        <section id="postSection" class="section">
+            <h2 data-i18n="post_missing_item_title">Post a Missing Item</h2>
+            <form id="postForm" class="post-form">
+                <div class="form-group">
+                    <label for="itemName">Item Name *</label>
+                    <input type="text" id="itemName" required placeholder="e.g., Black wallet, iPhone 12">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="documents">Documents</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="pets">Pets</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" required placeholder="Describe the item in detail (color, brand, distinctive features, etc.)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location in Tunisia *</label>
+                    <select id="location" required>
+                        <option value="">Select Governorate</option>
+                        <option value="tunis">Tunis</option>
+                        <option value="ariana">Ariana</option>
+                        <option value="ben-arous">Ben Arous</option>
+                        <option value="manouba">La Manouba</option>
+                        <option value="nabeul">Nabeul</option>
+                        <option value="zaghouan">Zaghouan</option>
+                        <option value="bizerte">Bizerte</option>
+                        <option value="beja">Béja</option>
+                        <option value="jendouba">Jendouba</option>
+                        <option value="kef">Le Kef</option>
+                        <option value="siliana">Siliana</option>
+                        <option value="kairouan">Kairouan</option>
+                        <option value="kasserine">Kasserine</option>
+                        <option value="sidi-bouzid">Sidi Bouzid</option>
+                        <option value="sousse">Sousse</option>
+                        <option value="monastir">Monastir</option>
+                        <option value="mahdia">Mahdia</option>
+                        <option value="sfax">Sfax</option>
+                        <option value="gabes">Gabès</option>
+                        <option value="medenine">Médenine</option>
+                        <option value="tataouine">Tataouine</option>
+                        <option value="gbeli">Gafsa</option>
+                        <option value="tozeur">Tozeur</option>
+                        <option value="kebili">Kébili</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactInfo">Contact Information *</label>
+                    <input type="text" id="contactInfo" required placeholder="Phone number or email">
+                </div>
+
+                <div class="form-group">
+                    <label for="dateLost">Date Lost/Found *</label>
+                    <input type="date" id="dateLost" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reward">Reward (Optional)</label>
+                    <input type="text" id="reward" placeholder="Any reward offered?">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Post Item
+                </button>
+            </form>
+        </section>
+
+        <!-- Search Section -->
+        <section id="searchSection" class="section">
+            <h2>Search Missing Items</h2>
+            <div class="search-filters">
+                <div class="filter-group">
+                    <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Search by item name or description...">
+                </div>
+                <div class="filter-group">
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="documents">Documents</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="pets">Pets</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="filterLocation">
+                        <option value="">All Locations</option>
+                        <option value="tunis">Tunis</option>
+                        <option value="ariana">Ariana</option>
+                        <option value="ben-arous">Ben Arous</option>
+                        <option value="manouba">La Manouba</option>
+                        <option value="nabeul">Nabeul</option>
+                        <option value="zaghouan">Zaghouan</option>
+                        <option value="bizerte">Bizerte</option>
+                        <option value="beja">Béja</option>
+                        <option value="jendouba">Jendouba</option>
+                        <option value="kef">Le Kef</option>
+                        <option value="siliana">Siliana</option>
+                        <option value="kairouan">Kairouan</option>
+                        <option value="kasserine">Kasserine</option>
+                        <option value="sidi-bouzid">Sidi Bouzid</option>
+                        <option value="sousse">Sousse</option>
+                        <option value="monastir">Monastir</option>
+                        <option value="mahdia">Mahdia</option>
+                        <option value="sfax">Sfax</option>
+                        <option value="gabes">Gabès</option>
+                        <option value="medenine">Médenine</option>
+                        <option value="tataouine">Tataouine</option>
+                        <option value="gbeli">Gafsa</option>
+                        <option value="tozeur">Tozeur</option>
+                        <option value="kebili">Kébili</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="searchResults" class="posts-grid">
+                <!-- Search results will be displayed here -->
+            </div>
+        </section>
+
+        <!-- My Missing Things Section -->
+        <section id="myThingsSection" class="section">
+            <h2 data-i18n="my_missing_things_title">My Missing Things</h2>
+            <button id="addPostBtn" class="submit-btn" data-i18n="add_post">Add Post</button>
+            <div id="myPostsList" class="posts-grid">
+                <!-- User's posts will be displayed here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Missing Belongings Tunisia. Helping reunite people with their lost items.</p>
+            <p><i class="fas fa-heart"></i> Made with care for the Tunisian community</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
